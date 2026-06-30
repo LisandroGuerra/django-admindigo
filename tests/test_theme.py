@@ -49,3 +49,24 @@ def test_login_page_renders_theme():
     assert "admindigo/css/admindigo-admin.css" in html
     assert "admindigo/img/logo.svg" in html
     assert "Teste · Administração" in html
+
+
+@pytest.mark.django_db
+def test_login_page_has_theme_toggle():
+    html = Client().get("/admin/login/").content.decode()
+    assert "admindigo-anon-tools" in html
+    assert 'class="theme-toggle"' in html
+
+
+@pytest.mark.django_db
+def test_authenticated_pages_do_not_duplicate_toggle():
+    from django.contrib.auth import get_user_model
+
+    user = get_user_model().objects.create_superuser(
+        username="admin", email="admin@example.com", password="pw"
+    )
+    client = Client()
+    client.force_login(user)
+    html = client.get("/admin/").content.decode()
+    # O nosso toggle anônimo não deve aparecer; o admin renderiza o seu próprio.
+    assert "admindigo-anon-tools" not in html
