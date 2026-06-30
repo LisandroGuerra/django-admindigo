@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% load static admindigo %}
+
+{% block extrastyle %}{{ block.super }}
+  <link rel="stylesheet" href="{% static 'admindigo/css/admindigo-admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}">
+    <img src="{% admindigo_logo %}" alt="{{ site_header|default:'Admin' }}"
+         height="24" class="admindigo-logo">
+    {{ site_header|default:'Administração' }}
+  </a>
+</div>
+{% endblock %}

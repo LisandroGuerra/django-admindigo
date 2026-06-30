@@ -1,0 +1,110 @@
+/* admindigo — tema índigo simples para o Django Admin.
+   Paleta: navy #002133 / #00314D, acento #1B5589, alerta #c62828.
+   Personalize sobrescrevendo as variáveis --admindigo-* num CSS carregado depois. */
+
+:root {
+  --admindigo-primary: #002133;
+  --admindigo-secondary: #00314D;
+  --admindigo-accent: #1B5589;
+  --admindigo-alert: #c62828;
+  --admindigo-on-dark: #ffffff;
+
+  /* Mapeia para as variáveis nativas do admin do Django. */
+  --primary: var(--admindigo-secondary);
+  --secondary: var(--admindigo-primary);
+  --accent: var(--admindigo-accent);
+  --header-bg: var(--admindigo-primary);
+  --header-color: var(--admindigo-on-dark);
+  --header-branding-color: var(--admindigo-on-dark);
+  --header-link-color: var(--admindigo-on-dark);
+  --breadcrumbs-bg: var(--admindigo-secondary);
+  --breadcrumbs-fg: #cfe2f3;
+  --breadcrumbs-link-fg: var(--admindigo-on-dark);
+  --link-fg: var(--admindigo-accent);
+  --link-hover-color: var(--admindigo-primary);
+  --link-selected-fg: var(--admindigo-primary);
+  --button-bg: var(--admindigo-secondary);
+  --button-hover-bg: var(--admindigo-accent);
+  --default-button-bg: var(--admindigo-primary);
+  --default-button-hover-bg: var(--admindigo-accent);
+  --object-tools-bg: var(--admindigo-secondary);
+  --object-tools-hover-bg: var(--admindigo-accent);
+}
+
+/* Linha fina vermelha no topo, antes do corpo da página: alerta de Admin.
+   Fixa, para o aviso permanecer visível durante a rolagem. */
+body { padding-top: 3px; }
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--admindigo-alert);
+  z-index: 3000;
+}
+
+/* Reforços diretos (valem tanto no tema claro quanto no escuro). */
+#header {
+  background: var(--admindigo-primary);
+  color: var(--admindigo-on-dark);
+}
+#branding h1,
+#branding h1 a:link,
+#branding h1 a:visited {
+  color: var(--admindigo-on-dark);
+  font-weight: 600;
+}
+.admindigo-logo {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+div.breadcrumbs {
+  background: var(--admindigo-secondary);
+  color: #cfe2f3;
+}
+div.breadcrumbs a {
+  color: var(--admindigo-on-dark);
+}
+
+.module caption,
+.module h2,
+.inline-group h2 {
+  background: var(--admindigo-primary);
+}
+
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button {
+  background: var(--admindigo-secondary);
+}
+.button:hover,
+input[type=submit]:hover,
+input[type=button]:hover,
+.submit-row input:hover,
+a.button:hover {
+  background: var(--admindigo-accent);
+}
+.button.default,
+input[type=submit].default,
+.submit-row input.default {
+  background: var(--admindigo-primary);
+}
+.button.default:hover,
+input[type=submit].default:hover,
+.submit-row input.default:hover {
+  background: var(--admindigo-accent);
+}
+
+a:link,
+a:visited {
+  color: var(--admindigo-accent);
+}
+a:hover,
+a:focus {
+  color: var(--admindigo-primary);
+}

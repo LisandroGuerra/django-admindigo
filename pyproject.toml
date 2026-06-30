@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "django-admindigo"
+version = "0.1.0"
+description = "Tema índigo simples para o Django Admin: paleta navy/azul + linha de alerta de Admin."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Lisandro Guerra", email = "lisandro.digital@gmail.com" }]
+keywords = ["django", "admin", "theme", "indigo", "blue"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Framework :: Django",
+  "Framework :: Django :: 4.2",
+  "Framework :: Django :: 5.0",
+  "Framework :: Django :: 5.1",
+  "Environment :: Web Environment",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+dependencies = ["Django>=4.2"]
+
+[project.urls]
+Homepage = "https://github.com/LisandroGuerra/django-admindigo"
+Repository = "https://github.com/LisandroGuerra/django-admindigo"
+Issues = "https://github.com/LisandroGuerra/django-admindigo/issues"
+Changelog = "https://github.com/LisandroGuerra/django-admindigo/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8",
+  "pytest-django>=4.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/admindigo"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/admindigo", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+# Garante a raiz do projeto no sys.path para importar "tests.settings"
+# ao rodar via console script `pytest` (como faz o CI).
+pythonpath = ["."]

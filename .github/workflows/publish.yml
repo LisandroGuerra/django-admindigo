@@ -1,0 +1,41 @@
+name: Publish to PyPI
+
+# Publica no PyPI quando um GitHub Release é publicado.
+# Usa trusted publishing (OIDC) — não precisa de tokens/segredos.
+# Configure antes: um "pending publisher" no PyPI apontando para este repositório,
+# workflow "publish.yml" e environment "pypi" (veja CONTRIBUTING.md).
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write  # necessário para o trusted publishing (OIDC)
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
