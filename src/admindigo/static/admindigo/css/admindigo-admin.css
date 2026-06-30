@@ -61,6 +61,72 @@ body::before {
   margin-right: 8px;
 }
 
+/* Toggle de tema (claro/escuro/automático) na tela de login.
+   O Django só renderiza o toggle quando autenticado; aqui o trazemos para o
+   cabeçalho das páginas anônimas e o posicionamos à direita. */
+#header { position: relative; }
+.admindigo-anon-tools {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+.admindigo-anon-tools .theme-toggle {
+  color: var(--admindigo-on-dark);
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+/* Reduz o ícone do toggle (padrão do admin é 1.5rem) em todo o admin,
+   para casar melhor com o tamanho das fontes. */
+.theme-toggle svg {
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+/* Form de login com cantos mais suaves e leve elevação.
+   Usamos body.login (especificidade maior) porque o login.css do admin é
+   carregado depois do nosso e também estiliza ".login #container". */
+body.login #container {
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 33, 51, 0.18);
+}
+body.login #header {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+/* Título do site no login: largura levemente maior e fonte fluida, para
+   acomodar nomes curtos ("Admin") e longos ("SISGDAPMP · Administração")
+   sem quebra feia. Se precisar quebrar, quebra de forma equilibrada. */
+body.login #container {
+  width: 30em;
+}
+body.login #site-name a {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(0.95rem, 2.4vw, 1.125rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Modo escuro: fontes levemente mais claras que o padrão do admin. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --body-fg: #f4f4f4;
+    --body-quiet-color: #dadada;
+    --body-medium-color: #ececec;
+  }
+}
+html[data-theme="dark"] {
+  --body-fg: #f4f4f4;
+  --body-quiet-color: #dadada;
+  --body-medium-color: #ececec;
+}
+
 div.breadcrumbs {
   background: var(--admindigo-secondary);
   color: #cfe2f3;

@@ -15,6 +15,8 @@ está no ambiente administrativo.
 - 🛡️ Linha de alerta vermelha persistente no topo (você está no Admin!).
 - 🏷️ Logo padrão neutro na marca do admin (substituível).
 - 🌓 Funciona nos temas claro e escuro do admin do Django.
+- 🔆 Botão de tema (claro/escuro/automático) também na tela de login, que o admin
+  normalmente esconde para usuários anônimos.
 - ⚙️ Zero código: configurável apenas por `settings`.
 
 ![Django Admin com o tema django-admindigo](docs/screenshot.png)

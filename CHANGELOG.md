@@ -7,6 +7,19 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado
+- Botão de alternância de tema (claro/escuro/automático) na tela de login, que o
+  admin do Django esconde por padrão para usuários anônimos. Reaproveita os
+  ícones e o `theme.js` nativos; em páginas autenticadas o toggle nativo segue
+  sendo usado (sem duplicação).
+
+### Alterado
+- Form de login com cantos arredondados e leve elevação.
+- Título do site no login com fonte fluida (`clamp`) e quebra equilibrada, para
+  acomodar nomes curtos e longos sem quebra feia.
+- Ícone do toggle de tema reduzido para casar melhor com o tamanho das fontes.
+- Modo escuro com fontes levemente mais claras.
+
 ## [0.1.0] - 2026-06-15
 
 ### Adicionado
