@@ -2,9 +2,20 @@ from django import template
 from django.conf import settings
 from django.templatetags.static import static
 
+from admindigo import __version__
+
 register = template.Library()
 
 DEFAULT_LOGO = "admindigo/img/logo.svg"
+
+
+@register.simple_tag
+def admindigo_version():
+    """Versão do pacote, usada como cache-busting na URL do CSS.
+
+    A cada release a query string muda, forçando o navegador a rebaixar o CSS em
+    vez de reaproveitar uma versão antiga em cache (o arquivo tem nome fixo)."""
+    return __version__
 
 
 @register.simple_tag

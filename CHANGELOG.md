@@ -7,6 +7,19 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [0.1.2] - 2026-06-30
+
+### Corrigido
+- Ícone do toggle de tema voltava a aparecer grande (1.5rem) em projetos cujas
+  versões do Django trazem `width`/`height` como atributos nos `<symbol>` do
+  sprite de ícones. Esses atributos têm precedência sobre o tamanho do `<svg>`
+  externo, então a redução anterior era ignorada. Agora os símbolos escalam
+  conforme o `<svg>` que os referencia.
+
+### Alterado
+- Cache-busting na URL do CSS (`?v={versão}`), para que atualizações do pacote
+  não sejam mascaradas por uma versão antiga do arquivo em cache no navegador.
+
 ## [0.1.1] - 2026-06-30
 
 ### Adicionado
@@ -36,6 +49,7 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
   `ADMINDIGO_INDEX_TITLE`.
 - Suporte aos temas claro e escuro do admin via CSS custom properties.
 
-[Não lançado]: https://github.com/LisandroGuerra/django-admindigo/compare/v0.1.1...HEAD
+[Não lançado]: https://github.com/LisandroGuerra/django-admindigo/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/LisandroGuerra/django-admindigo/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/LisandroGuerra/django-admindigo/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/LisandroGuerra/django-admindigo/releases/tag/v0.1.0

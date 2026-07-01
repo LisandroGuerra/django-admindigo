@@ -2,7 +2,8 @@
 {% load static admindigo %}
 
 {% block extrastyle %}{{ block.super }}
-  <link rel="stylesheet" href="{% static 'admindigo/css/admindigo-admin.css' %}">
+  {% admindigo_version as admindigo_v %}
+  <link rel="stylesheet" href="{% static 'admindigo/css/admindigo-admin.css' %}?v={{ admindigo_v }}">
 {% endblock %}
 
 {% block branding %}
