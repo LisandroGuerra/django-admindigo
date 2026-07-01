@@ -7,6 +7,8 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [0.1.1] - 2026-06-30
+
 ### Adicionado
 - Botão de alternância de tema (claro/escuro/automático) na tela de login, que o
   admin do Django esconde por padrão para usuários anônimos. Reaproveita os
@@ -34,5 +36,6 @@ e o projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
   `ADMINDIGO_INDEX_TITLE`.
 - Suporte aos temas claro e escuro do admin via CSS custom properties.
 
-[Não lançado]: https://github.com/LisandroGuerra/django-admindigo/compare/v0.1.0...HEAD
+[Não lançado]: https://github.com/LisandroGuerra/django-admindigo/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/LisandroGuerra/django-admindigo/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/LisandroGuerra/django-admindigo/releases/tag/v0.1.0
