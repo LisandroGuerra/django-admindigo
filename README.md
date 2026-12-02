@@ -3,7 +3,7 @@
 [![CI](https://github.com/LisandroGuerra/django-admindigo/actions/workflows/ci.yml/badge.svg)](https://github.com/LisandroGuerra/django-admindigo/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/django-admindigo?logo=pypi&logoColor=white)](https://pypi.org/project/django-admindigo/)
 [![Python](https://img.shields.io/pypi/pyversions/django-admindigo?logo=python&logoColor=white)](https://pypi.org/project/django-admindigo/)
-[![Django](https://img.shields.io/badge/django-4.2%20%7C%205.0%20%7C%205.1-092E20.svg)](https://www.djangoproject.com/)
+[![Django](https://img.shields.io/badge/django-4.2%20%E2%80%93%206.1-092E20.svg)](https://www.djangoproject.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Tema **índigo simples** para o Django Admin, empacotado como app reutilizável.
